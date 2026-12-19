@@ -15,8 +15,8 @@ From that foundation, the config focuses on editing, navigation, and language to
 ## Features
 
 - **Theme** — Everforest dark (hard contrast, italic text)
-- **Languages** — Python, TypeScript, Svelte, Go, Rust — each loads only when you open a relevant file
-- **Debugger** — nvim-dap + nvim-dap-ui, with a Rust codelldb fallback, auto-opens on session start
+- **Languages** — Python, Rust, Go, JavaScript, TypeScript (React and React Native via JSX/TSX), Markdown, TOML, JSON, Bash — LSPs start only for files of that language
+- **Debugger** — nvim-dap + nvim-dap-ui (LazyVim dap.core; rustaceanvim wires codelldb), auto-opens on session start
 - **Completion** — blink.cmp with manual popup/documentation triggers
 - **UI** — indent guides, rainbow brackets, git gutter signs, inactive window dimming, Zen Mode
 - **File tree** — neo-tree with hidden files visible
@@ -39,7 +39,7 @@ From that foundation, the config focuses on editing, navigation, and language to
 | [Rust](https://rustup.rs) | stable, with `cargo` and `rustc` in `PATH` | Rust LSP (rust-analyzer), only needed if using Rust |
 | [Nerd Font](https://www.nerdfonts.com) | any | icons in the UI |
 
-> **Note:** Language tools (Go, Rust, Python, TypeScript, Svelte) are only activated when you open a file of that type or when a project root marker is detected (e.g. `go.mod`, `Cargo.toml`). You don't need all of them installed.
+> **Note:** Language tools start only when you open a file of that type. You don't need all of them installed.
 
 Homebrew's `rustup` formula is keg-only. Add its tool proxies to your shell path:
 
@@ -92,7 +92,7 @@ Lazy.nvim will bootstrap itself and install all plugins on first launch. Mason w
 
 | Key | Action |
 |-----|--------|
-| `<leader>vs` | Select Python venv |
+| `<leader>cv` | Select Python venv |
 
 ### Git (gitsigns)
 
@@ -153,7 +153,7 @@ This is a personal config. Pull requests are not accepted.
 
 If you find it useful, feel free to fork it and adapt it however you like — that's the point. See the [LICENSE](LICENSE) for details.
 
-To extend or modify the config, see [AGENTS.md](AGENTS.md) for the full guide on adding plugins, languages, and more.
+To extend or modify the config, see [CLAUDE.md](CLAUDE.md) for the full guide on adding plugins, languages, and more.
 
 ## License
 
