@@ -16,6 +16,14 @@ return {
 
 			-- Better performance (loads highlight groups on demand)
 			vim.g.everforest_better_performance = 1
+
+			-- Everforest's DiffText is dark text on bright blue, which glares in big diffs; keep syntax colours on a muted blue
+			vim.api.nvim_create_autocmd("ColorScheme", {
+				pattern = "everforest",
+				callback = function()
+					vim.api.nvim_set_hl(0, "DiffText", { bg = "#4b6878" })
+				end,
+			})
 		end,
 	},
 	{
