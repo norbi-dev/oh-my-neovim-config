@@ -21,7 +21,6 @@ return {
         "ron",
         "rst",
         "rust",
-        "svelte",
         "toml",
         "tsx",
         "typescript",

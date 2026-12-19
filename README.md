@@ -15,8 +15,8 @@ From that foundation, the config focuses on editing, navigation, and language to
 ## Features
 
 - **Theme** — Everforest dark (hard contrast, italic text)
-- **Languages** — Python, TypeScript, Svelte, Go, Rust — each loads only when you open a relevant file
-- **Debugger** — nvim-dap + nvim-dap-ui, with a Rust codelldb fallback, auto-opens on session start
+- **Languages** — Python, Rust, Go, JavaScript, TypeScript (React and React Native via JSX/TSX), Markdown, TOML, JSON, Bash — LSPs start only for files of that language
+- **Debugger** — nvim-dap + nvim-dap-ui (LazyVim dap.core; rustaceanvim wires codelldb), auto-opens on session start
 - **Completion** — blink.cmp with manual popup/documentation triggers
 - **UI** — indent guides, rainbow brackets, git gutter signs, inactive window dimming, Zen Mode
 - **File tree** — neo-tree with hidden files visible
@@ -33,13 +33,15 @@ From that foundation, the config focuses on editing, navigation, and language to
 | [curl](https://curl.se) | any | Mason |
 | [fzf](https://github.com/junegunn/fzf) | any | FzfLua pickers, including LSP definitions |
 | [ripgrep](https://github.com/BurntSushi/ripgrep) | any | FzfLua live grep |
+| [fd](https://github.com/sharkdp/fd) | any | Python venv picker |
+| [lazygit](https://github.com/jesseduffield/lazygit) | any | `<leader>gg` |
 | [Node.js](https://nodejs.org) (via [nvm](https://github.com/nvm-sh/nvm)) | 18+ | Mason LSP installers |
 | [Python 3](https://www.python.org) + `python3-venv` | 3.10+ | Python LSP (pyright, ruff), nvim-dap-python |
 | [Go](https://go.dev) | 1.21+ | Go LSP (gopls), only needed if using Go |
 | [Rust](https://rustup.rs) | stable, with `cargo` and `rustc` in `PATH` | Rust LSP (rust-analyzer), only needed if using Rust |
 | [Nerd Font](https://www.nerdfonts.com) | any | icons in the UI |
 
-> **Note:** Language tools (Go, Rust, Python, TypeScript, Svelte) are only activated when you open a file of that type or when a project root marker is detected (e.g. `go.mod`, `Cargo.toml`). You don't need all of them installed.
+> **Note:** Language tools start only when you open a file of that type. You don't need all of them installed.
 
 Homebrew's `rustup` formula is keg-only. Add its tool proxies to your shell path:
 
@@ -79,43 +81,53 @@ nvim
 
 Lazy.nvim will bootstrap itself and install all plugins on first launch. Mason will then install the language servers in the background — run `:Mason` to check progress.
 
-## Key Bindings
+## Guide
 
-### UI Toggles
+Every key is in [cheatsheets/keys.md](cheatsheets/keys.md). `<leader>` is `Space`: press it
+and wait, and which-key shows what comes next.
 
-| Key | Action |
-|-----|--------|
-| `<leader>z` | Toggle Zen Mode |
-| `<leader>uF` | Toggle inactive window dimming |
+### A day in a project
 
-### Python
+1. `cd` into the project and run `nvim`. `<leader>qs` brings back the files you had open
+   there last time.
+2. Open files with `<leader><space>` (by name), `<leader>/` (by content) or `<leader>e`
+   (the file tree). `H` and `L` move between open files, and `<leader>bd` closes one.
+3. Read code with `gd` (definition), `gr` (references) and `K` (docs). `<C-o>` jumps back.
+4. Fix code with `<leader>ca` (code action), `<leader>cr` (rename) and `<leader>cf`
+   (format). Problems are in `<leader>xx`, and `]d` / `[d` step through them.
+5. Commit with `<leader>gg` (lazygit). `]h` / `[h` step through your changes in a file,
+   and `<leader>ghp` previews one.
 
-| Key | Action |
-|-----|--------|
-| `<leader>vs` | Select Python venv |
+### Split, tab, terminal
 
-### Git (gitsigns)
+- `<leader>|` and `<leader>-` split the window; `<C-h/j/k/l>` move between splits.
+- `<leader><tab><tab>` opens a tab: a separate layout, for example for a second task.
+- `<C-\>` toggles a floating terminal.
 
-| Key | Action |
-|-----|--------|
-| `]h` / `[h` | Next / prev hunk |
-| `<leader>ghs` | Stage hunk |
-| `<leader>ghr` | Reset hunk |
-| `<leader>ghS` | Stage buffer |
-| `<leader>ghu` | Undo stage hunk |
-| `<leader>ghR` | Reset buffer |
-| `<leader>ghp` | Preview hunk |
-| `<leader>ghb` | Blame line |
-| `<leader>ghd` | Diff this |
+### Changing many places at once
 
-### Terminal
+There is no multi-cursor plugin. Use `*` then `cgn` and `.` to change matches one by one,
+`<C-v>` and `I` / `A` for a column, `<leader>cr` to rename a symbol, and `<leader>sr` to
+search and replace across files. The cheatsheet has the full list.
 
-| Key | Action |
-|-----|--------|
-| `<C-\>` | Toggle terminal |
-| `<leader>tf` | Float terminal |
-| `<leader>th` | Horizontal terminal |
-| `<leader>tv` | Vertical terminal |
+### Diffs
+
+`git difftool` opens in this Neovim (`git config --global diff.tool nvimdiff`), so lazygit's
+`<C-t>` shows diffs with this theme. In a diff, `]c` / `[c` move between changes and `:qa`
+closes it.
+
+### Claude Code
+
+Every Neovim started from a terminal listens on `~/.cache/nvim/mcp.sock`. The `neovim` MCP
+server in Claude Code connects to it, so Claude can open a file at a line in your running
+editor ("open src/main.rs at line 40 in nvim"). Only the first Neovim you start gets the
+socket. Register the server once:
+
+```bash
+claude mcp add -s user neovim -e NVIM_SOCKET_PATH=$HOME/.cache/nvim/mcp.sock -- npx -y mcp-neovim-server@0.5.5
+```
+
+[CLAUDE.md](CLAUDE.md) holds the rules for changing this config.
 
 ## Troubleshooting
 
@@ -153,7 +165,6 @@ This is a personal config. Pull requests are not accepted.
 
 If you find it useful, feel free to fork it and adapt it however you like — that's the point. See the [LICENSE](LICENSE) for details.
 
-To extend or modify the config, see [AGENTS.md](AGENTS.md) for the full guide on adding plugins, languages, and more.
 
 ## License
 

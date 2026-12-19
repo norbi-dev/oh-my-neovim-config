@@ -29,10 +29,6 @@ vim.g.maplocalleader = "\\"
 vim.g.mapleader = " "
 vim.keymap.set("n", "<leader>pv", vim.cmd.Ex)
 
-local function wants(opts)
-	return not LazyVim or LazyVim.extras.wants(opts)
-end
-
 -- Setup lazy.nvim
 require("lazy").setup({
 	spec = {
@@ -41,65 +37,13 @@ require("lazy").setup({
 
 		-- 2. LazyVim extras (must come before local plugins)
 		{ import = "lazyvim.plugins.extras.dap.core" },
-		{
-			import = "lazyvim.plugins.extras.lang.typescript",
-			cond = function()
-				return wants({
-					ft = {
-						"javascript",
-						"javascriptreact",
-						"javascript.jsx",
-						"typescript",
-						"typescriptreact",
-						"typescript.tsx",
-					},
-					root = { "tsconfig.json", "package.json", "jsconfig.json" },
-				})
-			end,
-		},
-		{
-			import = "lazyvim.plugins.extras.lang.svelte",
-			cond = function()
-				return wants({
-					ft = "svelte",
-					root = { "svelte.config.js", "svelte.config.ts" },
-				})
-			end,
-		},
-		{
-			import = "lazyvim.plugins.extras.lang.python",
-			cond = function()
-				return wants({
-					ft = "python",
-					root = {
-						"pyproject.toml",
-						"setup.py",
-						"setup.cfg",
-						"requirements.txt",
-						"Pipfile",
-						"pyrightconfig.json",
-					},
-				})
-			end,
-		},
-		{
-			import = "lazyvim.plugins.extras.lang.rust",
-			cond = function()
-				return wants({
-					ft = "rust",
-					root = { "Cargo.toml", "rust-project.json" },
-				})
-			end,
-		},
-		{
-			import = "lazyvim.plugins.extras.lang.go",
-			cond = function()
-				return wants({
-					ft = { "go", "gomod", "gowork", "gotmpl" },
-					root = { "go.work", "go.mod" },
-				})
-			end,
-		},
+		{ import = "lazyvim.plugins.extras.lang.typescript" },
+		{ import = "lazyvim.plugins.extras.lang.python" },
+		{ import = "lazyvim.plugins.extras.lang.rust" },
+		{ import = "lazyvim.plugins.extras.lang.go" },
+		{ import = "lazyvim.plugins.extras.lang.json" },
+		{ import = "lazyvim.plugins.extras.lang.markdown" },
+		{ import = "lazyvim.plugins.extras.lang.toml" },
 
 		-- 3. Local plugin specs (must be last)
 		{ import = "plugins" },

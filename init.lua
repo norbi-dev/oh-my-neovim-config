@@ -17,3 +17,16 @@ vim.opt.sidescrolloff = 8
 vim.opt.undofile = true        -- Persistent undo history
 vim.opt.swapfile = false       -- No swapfiles
 vim.opt.backup = false         -- No backup files
+vim.opt.listchars = { tab = "  ", trail = "-", nbsp = "+" } -- blank tabs: indent guides already show them
+
+-- Fixed socket so Claude Code's neovim MCP server (NVIM_SOCKET_PATH) finds this nvim; the first one started wins.
+local mcp_sock = vim.fn.stdpath("cache") .. "/mcp.sock"
+if not vim.list_contains(vim.v.argv, "--headless") then
+  local ok, ch = pcall(vim.fn.sockconnect, "pipe", mcp_sock)
+  if ok and ch > 0 then
+    vim.fn.chanclose(ch) -- another nvim already serves it
+  else
+    os.remove(mcp_sock) -- stale socket left by a crash
+    pcall(vim.fn.serverstart, mcp_sock)
+  end
+end
