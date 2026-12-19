@@ -39,7 +39,7 @@ supplies the base; this repo holds only the changes to it.
 - **Put plugin keymaps in the spec's `keys` table**, so they also trigger the lazy load.
   Leader is `<Space>`, local leader is `\`. Keep to LazyVim's namespaces: `<leader>f`
   find, `g` git, `c` code, `d` debug, `u` UI toggles, `t` terminal. This config adds
-  `<leader>z` (Zen Mode) and `<leader>uF` (focus dimming).
+  `<leader>z` (Zen Mode) and `<leader>uF` (inactive window dimming).
 - **AI completion stays off** (`vim.g.ai_cmp = false` and `lua/plugins/no-ai.lua`): no
   ghost text, no inlay hints, no Copilot-style plugins.
 - **Don't update plugins** (`:Lazy update`, `:Lazy sync`) unless asked. Commit

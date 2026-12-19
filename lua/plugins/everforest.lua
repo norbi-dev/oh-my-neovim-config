@@ -4,6 +4,16 @@ return {
 		-- Load eagerly before other plugins since it's a colorscheme
 		priority = 1000,
 		lazy = false,
+		keys = {
+			{
+				"<leader>uF",
+				function()
+					vim.g.everforest_dim_inactive_windows = 1 - vim.g.everforest_dim_inactive_windows
+					vim.cmd.colorscheme("everforest")
+				end,
+				desc = "Toggle inactive window dimming",
+			},
+		},
 		config = function()
 			-- everforest uses vim globals, not a Lua setup() call
 			vim.opt.background = "dark"
@@ -22,6 +32,9 @@ return {
 
 			-- Inline diagnostics in their severity colour, not the same grey as comments
 			vim.g.everforest_diagnostic_virtual_text = "colored"
+
+			-- Inactive windows get a darker background (NormalNC); <leader>uF toggles it
+			vim.g.everforest_dim_inactive_windows = 1
 
 			-- Fixes for text that stays hard to read (contrast against bg0 #272e33 in comments)
 			vim.api.nvim_create_autocmd("ColorScheme", {
