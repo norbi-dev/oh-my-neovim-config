@@ -156,6 +156,22 @@ side into the other. `:qa` closes the diff.
 | `<C-/>` | Terminal at the project root |
 | `<C-\><C-n>` | Leave terminal insert mode (to scroll or copy) |
 
+### Zellij (outside Neovim)
+
+Zellij starts locked. `Alt g` unlocks it; then `p` pane, `t` tab, `r` resize, `m` move,
+`s` scroll, `o` session, and `Esc` locks again.
+
+| Keys | Action |
+|------|--------|
+| `Alt h` / `Alt l` / `Alt ←→↑↓` | Move to the pane (or tab) left, right, up, down |
+| `Alt n` / `Alt f` | New pane / toggle floating panes |
+| `Alt [` / `Alt ]` | Previous / next swap layout |
+| `Alt g` `s` `e` | Open the pane's scrollback in Neovim |
+| `Alt g` `o` `w` | Session manager |
+| `Shift Enter` | Newline in the Claude Code prompt |
+
+`Alt j` / `Alt k` are left to Neovim (move lines); use `Alt ↓` / `Alt ↑` for panes.
+
 ## Debug (DAP)
 
 | Keys | Action |
