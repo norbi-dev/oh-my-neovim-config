@@ -23,6 +23,10 @@ animation = "EaseOutExpo"
 duration = 150
 color = "#e67e80"
 
+# Match Neovim's darker Everforest shade (bg_dim, used by its dimmed and side windows)
+[colors.primary]
+background = "#1e2326"
+
 # The theme's bright black (#414b50) is 1.9:1 on the background; dim shell text needs grey0
 [colors.bright]
 black = "#7a8478"
