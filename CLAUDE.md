@@ -14,6 +14,9 @@ supplies the base; this repo holds only the changes to it.
 - `lua/plugins/bash.lua`: Bash support (bashls and shellcheck), since LazyVim has no bash extra.
 - `lua/plugins/*.lua`: one plugin per file, each returning a lazy.nvim spec list. Every
   file is imported automatically: add a file to add a plugin, delete it to remove one.
+- `terminal/`: Alacritty and Zellij configs (and the Zellij `ai` layout), linked into
+  `~/.config` by `setup-terminal.sh`. Keep Zellij's locked mode free of keys Neovim or
+  Claude Code use (`Ctrl g`, `Alt j`, `Alt k`).
 - `lazy-lock.json`: plugin versions, written by `:Lazy update` and `:Lazy sync`.
 - `README.md` (features, prerequisites, keymaps) and `cheatsheets/keys.md`: update them
   when a change adds, moves or removes a keymap or feature.

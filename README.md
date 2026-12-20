@@ -127,6 +127,23 @@ socket. Register the server once:
 claude mcp add -s user neovim -e NVIM_SOCKET_PATH=$HOME/.cache/nvim/mcp.sock -- npx -y mcp-neovim-server@0.5.5
 ```
 
+### Alacritty and Zellij
+
+`terminal/` holds an Alacritty and a Zellij config tuned for working with AI agents.
+`./setup-terminal.sh` installs Alacritty, Zellij and the Nerd Font with Homebrew (skip with
+`--no-install`), then links the configs into `~/.config`, moving any existing file to
+`<file>.bak.<date>`. Run it again at any time.
+
+- Every Alacritty window attaches the `main` Zellij session, so agents keep running when
+  the window closes. Zellij starts locked: Neovim and Claude Code get every key.
+- `Alt g` unlocks Zellij (`Ctrl g` stays free for Claude Code's "edit prompt in editor").
+  Left Option is Alt; right Option still types layout characters.
+- `zellij action new-tab --layout ai --cwd "$PWD"` opens Neovim beside Claude Code. Press
+  `Enter` in a closed pane to restart it.
+- A bell from an agent flashes the window and marks its tab with `[!]`.
+- Scrollback is 100k lines; unlock, `s` then `e` opens a pane's output in Neovim.
+- `Shift Enter` adds a newline in the Claude Code prompt.
+
 [CLAUDE.md](CLAUDE.md) holds the rules for changing this config.
 
 ## Troubleshooting

@@ -1,0 +1,15 @@
+// Neovim beside Claude Code, both in the tab's working directory.
+// Open from a project folder: zellij action new-tab --layout ai --cwd "$PWD"
+// A closed pane stays with "<Enter> to rerun", so Enter restarts the agent.
+layout {
+    default_tab_template {
+        children
+        pane size=1 borderless=true { plugin location="compact-bar"; }
+    }
+    tab name="ai" focus=true {
+        pane split_direction="vertical" {
+            pane command="nvim" size="55%" focus=true
+            pane command="claude"
+        }
+    }
+}
