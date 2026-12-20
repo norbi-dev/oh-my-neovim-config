@@ -127,11 +127,12 @@ socket. Register the server once:
 claude mcp add -s user neovim -e NVIM_SOCKET_PATH=$HOME/.cache/nvim/mcp.sock -- npx -y mcp-neovim-server@0.5.5
 ```
 
-### Alacritty and Zellij
+### Alacritty, Zellij and zsh
 
-`terminal/` holds an Alacritty and a Zellij config tuned for working with AI agents.
-`./setup-terminal.sh` installs Alacritty, Zellij and the Nerd Font with Homebrew (skip with
-`--no-install`), then links the configs into `~/.config`, moving any existing file to
+`terminal/` holds Alacritty and Zellij configs tuned for working with AI agents, plus a zsh
+and a Starship config. `./setup-terminal.sh` installs Alacritty, Zellij, the Nerd Font,
+Starship, fzf, Podman, the two zsh plugins and Oh My Zsh (skip with `--no-install`), then
+links the configs (`~/.zshrc`, `~/.zprofile`, `~/.config`), moving any existing file to
 `<file>.bak.<date>`. Run it again at any time.
 
 - Every Alacritty window attaches the `main` Zellij session, so agents keep running when
@@ -143,6 +144,12 @@ claude mcp add -s user neovim -e NVIM_SOCKET_PATH=$HOME/.cache/nvim/mcp.sock -- 
 - A bell from an agent flashes the window and marks its tab with `[!]`.
 - Scrollback is 100k lines; unlock, `s` then `e` opens a pane's output in Neovim.
 - `Shift Enter` adds a newline in the Claude Code prompt.
+- zsh uses Oh My Zsh with the git, podman, fzf and history-substring-search plugins: git
+  and podman aliases and completion, `Ctrl-R` fuzzy history, Up/Down prefix search.
+- zsh-autosuggestions and syntax highlighting are on, with the Starship prompt and 100k
+  lines of shared history.
+- `~/.zshrc.local` holds machine-only settings and secrets. Copy `~/.zsh_history` from
+  the old machine to keep history.
 
 [CLAUDE.md](CLAUDE.md) holds the rules for changing this config.
 

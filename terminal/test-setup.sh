@@ -9,8 +9,7 @@ touch "$H/.config/alacritty/themes/themes/everforest_dark_hard.toml"
 echo old > "$H/.config/alacritty/alacritty.toml"
 
 HOME=$H "$REPO/setup-terminal.sh" --no-install >/dev/null
-for p in alacritty/alacritty.toml zellij/config.kdl zellij/layouts/ai.kdl; do
-  t=$H/.config/$p
+for t in "$H"/.config/{alacritty/alacritty.toml,zellij/config.kdl,zellij/layouts/ai.kdl,starship.toml} "$H"/.zshrc "$H"/.zprofile; do
   [ -L "$t" ] || fail "$t not a symlink"
   case $(readlink "$t") in "$REPO"/terminal/*) ;; *) fail "$t not into repo" ;; esac
 done
