@@ -1,0 +1,44 @@
+# Alacritty config for AI-assisted development, managed in ~/.config/nvim/terminal.
+[general]
+import = [
+  "~/.config/alacritty/themes/themes/everforest_dark_hard.toml"
+]
+
+# Every window opens the persistent "main" Zellij session, so agents outlive the window.
+# Falls back to a plain shell if Zellij is missing or the attach fails.
+[terminal.shell]
+program = "/bin/zsh"
+args = ["-lc", "zellij attach --create main || exec zsh -l"]
+
+[window]
+# Left Option is Alt (Zellij pane moves, Neovim <A-j>/<A-k>); right Option still types
+# accented and layout characters
+option_as_alt = "OnlyLeft"
+padding = { x = 4, y = 2 }
+dynamic_padding = true
+
+# Agents ring the bell when they finish or need input: flash the window so it is seen
+[bell]
+animation = "EaseOutExpo"
+duration = 150
+color = "#e67e80"
+
+# Match Neovim's darker Everforest shade (bg_dim, used by its dimmed and side windows)
+[colors.primary]
+background = "#1e2326"
+
+# The theme's bright black (#414b50) is 1.9:1 on the background; dim shell text needs grey0
+[colors.bright]
+black = "#7a8478"
+
+[font]
+normal = { family = "JetBrainsMono Nerd Font", style = "Regular" }
+bold = { family = "JetBrainsMono Nerd Font", style = "Bold" }
+italic = { family = "JetBrainsMono Nerd Font", style = "Italic" }
+size = 14.0
+
+# Shift+Enter: newline in the Claude Code prompt instead of submitting
+[[keyboard.bindings]]
+key = "Return"
+mods = "Shift"
+chars = "\u001B\r"
