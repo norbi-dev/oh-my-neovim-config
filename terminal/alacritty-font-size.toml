@@ -1,0 +1,4 @@
+# Default font size, imported by alacritty.toml before ~/.config/alacritty/local.toml,
+# so a machine can override it there.
+[font]
+size = 14.0

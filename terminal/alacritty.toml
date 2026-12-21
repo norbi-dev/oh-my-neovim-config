@@ -1,7 +1,11 @@
 # Alacritty config for AI-assisted development, managed in ~/.config/nvim/terminal.
 [general]
+# Later imports win; this file itself is read last, so it must not set font.size.
+# ~/.config/alacritty/local.toml (not in git, skipped if missing) holds machine-only overrides.
 import = [
-  "~/.config/alacritty/themes/themes/everforest_dark_hard.toml"
+  "~/.config/alacritty/themes/themes/everforest_dark_hard.toml",
+  "~/.config/nvim/terminal/alacritty-font-size.toml",
+  "~/.config/alacritty/local.toml"
 ]
 
 # Every window opens the persistent "main" Zellij session, so agents outlive the window.
@@ -35,7 +39,7 @@ black = "#7a8478"
 normal = { family = "JetBrainsMono Nerd Font", style = "Regular" }
 bold = { family = "JetBrainsMono Nerd Font", style = "Bold" }
 italic = { family = "JetBrainsMono Nerd Font", style = "Italic" }
-size = 14.0
+# size: alacritty-font-size.toml (override in ~/.config/alacritty/local.toml)
 
 # Shift+Enter: newline in the Claude Code prompt instead of submitting
 [[keyboard.bindings]]
