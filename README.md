@@ -131,7 +131,10 @@ claude mcp add -s user neovim -e NVIM_SOCKET_PATH=$HOME/.cache/nvim/mcp.sock -- 
 
 `terminal/` holds Alacritty and Zellij configs tuned for working with AI agents, plus a zsh
 and a Starship config. `./setup-terminal.sh` installs Alacritty, Zellij, the Nerd Font,
-Starship, fzf, Podman, the two zsh plugins and Oh My Zsh (skip with `--no-install`), then
+Starship, fzf, Podman, the two zsh plugins and Oh My Zsh (skip with `--no-install`), with
+Homebrew on macOS or pacman on Arch/Manjaro. Machine-only shell settings go in
+`~/.zshrc.local`, and Alacritty overrides such as `[font] size` in
+`~/.config/alacritty/local.toml`. It then
 links the configs (`~/.zshrc`, `~/.zprofile`, `~/.config`), moving any existing file to
 `<file>.bak.<date>`. Run it again at any time.
 

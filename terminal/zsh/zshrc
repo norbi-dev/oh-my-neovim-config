@@ -20,9 +20,13 @@ alias n="nvim"
 
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$HOMEBREW_PREFIX/opt/rustup/bin:$PATH"
 
-export NVM_DIR="$HOME/.nvm"
-[ -s "$HOMEBREW_PREFIX/opt/nvm/nvm.sh" ] && . "$HOMEBREW_PREFIX/opt/nvm/nvm.sh"
-[ -s "$HOMEBREW_PREFIX/opt/nvm/etc/bash_completion.d/nvm" ] && . "$HOMEBREW_PREFIX/opt/nvm/etc/bash_completion.d/nvm"
+if [ -s /usr/share/nvm/init-nvm.sh ]; then
+  . /usr/share/nvm/init-nvm.sh  # Arch/Manjaro nvm package; picks its own NVM_DIR
+else
+  export NVM_DIR="$HOME/.nvm"
+  [ -s "$HOMEBREW_PREFIX/opt/nvm/nvm.sh" ] && . "$HOMEBREW_PREFIX/opt/nvm/nvm.sh"
+  [ -s "$HOMEBREW_PREFIX/opt/nvm/etc/bash_completion.d/nvm" ] && . "$HOMEBREW_PREFIX/opt/nvm/etc/bash_completion.d/nvm"
+fi
 
 # Android and Java for React Native / Expo, where installed
 [ -d /Library/Java/JavaVirtualMachines/zulu-17.jdk ] && export JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home
@@ -35,5 +39,9 @@ fi
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
 
 # Must come last: syntax highlighting wraps every widget defined before it
-source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
-source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+# (Homebrew on macOS, /usr/share/zsh/plugins on Arch/Manjaro)
+for p in zsh-autosuggestions zsh-syntax-highlighting; do
+  for f in "$HOMEBREW_PREFIX/share/$p/$p.zsh" "/usr/share/zsh/plugins/$p/$p.zsh"; do
+    [ -f "$f" ] && { source "$f"; break; }
+  done
+done

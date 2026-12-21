@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Sets up Alacritty + Zellij + zsh/Starship for this Neovim config (macOS, Homebrew). Idempotent.
+# Sets up Alacritty + Zellij + zsh/Starship for this Neovim config. Idempotent.
+# Installs with Homebrew on macOS, or pacman on Arch/Manjaro.
 set -euo pipefail
 
 REPO=$(cd "$(dirname "$0")" && pwd)
@@ -10,10 +11,26 @@ step() { echo "==> $*"; }
 
 font_present() {
   [ -e "$HOME/Library/Fonts/JetBrainsMonoNerdFont-Regular.ttf" ] ||
-    [ -e /Library/Fonts/JetBrainsMonoNerdFont-Regular.ttf ]
+    [ -e /Library/Fonts/JetBrainsMonoNerdFont-Regular.ttf ] ||
+    { command -v fc-list >/dev/null && fc-list : family | grep -F "JetBrainsMono Nerd Font" >/dev/null; }
 }
 
 install_tools() {
+  if command -v pacman >/dev/null; then install_tools_pacman; else install_tools_brew; fi
+}
+
+install_tools_pacman() {
+  local pkgs=() c
+  for c in zellij alacritty starship fzf podman; do command -v "$c" >/dev/null || pkgs+=("$c"); done
+  command -v nvim >/dev/null || pkgs+=(neovim)
+  for c in zsh-autosuggestions zsh-syntax-highlighting; do
+    pacman -Q "$c" >/dev/null 2>&1 || pkgs+=("$c")
+  done
+  font_present || pkgs+=(ttf-jetbrains-mono-nerd)
+  [ ${#pkgs[@]} -eq 0 ] || sudo pacman -S --needed "${pkgs[@]}"
+}
+
+install_tools_brew() {
   local formulae=() casks=()
   command -v zellij >/dev/null || formulae+=(zellij)
   command -v nvim >/dev/null || formulae+=(neovim)
